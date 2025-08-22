@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Insight Daily - Opinion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e293b;
+      --secondary: #f43f5e;
+      --background: #f8fafc;
+      --accent: #38bdf8;
+      --header-bg: #1e293b;
+      --header-color: #fff;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--background);
+      color: var(--primary);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      color: var(--header-color);
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--header-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background: var(--secondary);
+      color: #fff;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1.5rem 2rem;
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 14px rgba(33, 51, 97, 0.1);
+      font-size: 1.1rem;
+      color: #374151;
+    }
+    h1 {
+      color: var(--secondary);
+      margin-bottom: 1.5rem;
+    }
+    a.contact-link {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    a.contact-link:hover {
+      color: var(--secondary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">Insight Daily</span>
+      <input type="checkbox" id="nav-toggle" hidden />
+      <label for="nav-toggle" class="nav-toggle-label" tabindex="0">&#9776;</label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sections.html">Sections</a>
+        <a href="opinion.html" class="active">Opinion</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1>Opinion</h1>
+    <p>
+      Read thoughtful columns and editorials from our journalists and guest
+      voices. Want to submit your own? <a href="contact.html" class="contact-link">Contact us</a>.
+    </p>
+  </main>
+  <footer>&copy; 2025 Insight Daily &mdash; All Rights Reserved</footer>
+</body>
+</html>

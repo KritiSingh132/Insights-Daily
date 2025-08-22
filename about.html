@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About | Insight Daily</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e293b;
+      --secondary: #f43f5e;
+      --background: #f8fafc;
+      --accent: #38bdf8;
+      --header-bg: #1e293b;
+      --header-color: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0;}
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--background);
+      color: var(--primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      color: var(--header-color);
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      position: relative;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--header-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+    .nav-links a.active,
+    .nav-links a:hover, .nav-links a:focus {
+      background: var(--secondary);
+      color: #fff;
+    }
+    #nav-toggle { display: none; }
+    .nav-toggle-label {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--header-color);
+      user-select: none;
+    }
+    main {
+      flex: 1 0 auto;
+      max-width: 900px;
+      margin: 2rem auto 0 auto;
+      padding: 1.5rem 2rem;
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 14px rgba(33,51,97,0.1);
+    }
+    h1 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    h2 {
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .about-section {
+      margin-bottom: 1.5rem;
+    }
+    .about-section p {
+      margin-bottom: 0.5rem;
+      color: #23272e;
+    }
+    .about-values-list {
+      margin: 0.5rem 0 0.5rem 1.1rem;
+      color: #353b47;
+    }
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap: 1.4rem;
+      margin-top: 1rem;
+    }
+    .team-member {
+      background: #f3f7fa;
+      border-radius: 0.8rem;
+      padding: 1.1rem;
+      box-shadow: 0 1px 6px rgba(33,51,97,0.07);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .team-member img {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);
+    }
+    .team-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 1rem;
+    }
+    .team-info span {
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+    .cta-section {
+      margin-top: 2.5rem;
+      background: #e0f2fe;
+      padding: 1.3rem 1rem;
+      text-align: center;
+      border-radius: 0.8rem;
+      font-size: 1.07rem;
+      box-shadow: 0 2px 8px rgba(33,51,97,0.08);
+    }
+    .cta-section a {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      margin-top: 0.8rem;
+      padding: 0.6rem 1.3rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: .03em;
+      box-shadow: 0 1px 4px rgba(21,51,97,0.08);
+      transition: background .15s;
+    }
+    .cta-section a:hover {
+      background: var(--secondary);
+    }
+    footer {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      border-radius: 1.2rem 1.2rem 0 0;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+    @media (max-width: 800px) {
+      nav { flex-direction: row; padding: 1rem 1rem; }
+      .nav-toggle-label { display: block;}
+      .nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 56px;
+        right: 2rem;
+        left: 2rem;
+        background: var(--header-bg);
+        display: none;
+        gap: 1rem;
+        padding: 1rem 0 1rem 0;
+        border-radius: 0 0 1rem 1rem;
+        z-index: 100;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.11);
+      }
+      #nav-toggle:checked~.nav-links {
+        display: flex;
+      }
+      .team-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      main {padding: 1rem .4rem;}
+      nav {padding: 1rem 0.2rem;}
+      .nav-links {left:0; right:0;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">Insight Daily</span>
+      <input type="checkbox" id="nav-toggle" hidden>
+      <label for="nav-toggle" class="nav-toggle-label" tabindex="0">&#9776;</label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sections.html">Sections</a>
+        <a href="opinion.html">Opinion</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1>About Insight Daily</h1>
+    
+    <section class="about-section">
+      <h2>Our Story</h2>
+      <p>
+        Founded in 2025, Insight Daily grew from a team of journalists passionate about delivering factual, engaging, and timely news to a global audience. We believe that access to trustworthy information empowers communities and shapes a better future.
+      </p>
+    </section>
+    <section class="about-section">
+      <h2>Our Mission</h2>
+      <p>
+        Our mission is to deliver unbiased, insightful journalism every day. We offer diverse perspectives and in-depth analysis on the events shaping our world, striving to inform and inspire our readers.
+      </p>
+    </section>
+    <section class="about-section">
+      <h2>Our Values</h2>
+      <ul class="about-values-list">
+        <li><strong>Integrity</strong> — We hold ourselves to the highest ethical standards.</li>
+        <li><strong>Accuracy</strong> — We rigorously fact-check and verify all our stories.</li>
+        <li><strong>Diversity</strong> — We believe in sharing a wide range of viewpoints and voices.</li>
+        <li><strong>Transparency</strong> — We are open about our sources and editorial process.</li>
+        <li><strong>Community</strong> — We report stories that matter to people, locally and globally.</li>
+      </ul>
+    </section>
+    
+    <section class="about-section">
+      <h2>Meet Our Editorial Team</h2>
+      <div class="team-list">
+        <div class="team-member">
+          <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Jane Doe" />
+          <div class="team-info">
+            Jane Doe<br /><span>Editor-in-Chief</span>
+          </div>
+        </div>
+        <div class="team-member">
+          <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Anil Singh" />
+          <div class="team-info">
+            Anil Singh<br /><span>Senior World Reporter</span>
+          </div>
+        </div>
+        <div class="team-member">
+          <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Sarah Kim" />
+          <div class="team-info">
+            Sarah Kim<br /><span>Technology Editor</span>
+          </div>
+        </div>
+        <div class="team-member">
+          <img src="https://randomuser.me/api/portraits/men/18.jpg" alt="Carlos Ramirez" />
+          <div class="team-info">
+            Carlos Ramirez<br /><span>Business Journalist</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      Want to share a tip, feedback, or contribute? <br>
+      <a href="contact.html">Contact our team</a>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 Insight Daily — All Rights Reserved
+  </footer>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Insight Daily - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e293b;
+      --secondary: #f43f5e;
+      --background: #f8fafc;
+      --accent: #38bdf8;
+      --card-bg: #fff;
+      --header-bg: #1e293b;
+      --header-color: #fff;
+      --button-bg: #f43f5e;
+      --button-color: #fff;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--background);
+      color: var(--primary);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      color: var(--header-color);
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--header-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background: var(--secondary);
+      color: #fff;
+    }
+    /* Hamburger for mobile */
+    #nav-toggle {
+      display: none;
+    }
+    .nav-toggle-label {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--header-color);
+    }
+    main {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      max-width: 1200px;
+      margin: 2rem auto;
+      gap: 2rem;
+    }
+    .featured {
+      grid-column: span 2;
+      background: linear-gradient(90deg, var(--accent) 20%, var(--secondary));
+      color: #fff;
+      border-radius: 1rem;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: stretch;
+      min-height: 260px;
+      box-shadow: 0 6px 24px 0 rgba(33, 33, 33, 0.07);
+    }
+    .featured-image {
+      flex: 2;
+      min-width: 220px;
+      background: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80")
+        center/cover;
+    }
+    .featured-content {
+      flex: 3;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-content h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .featured-content p {
+      margin-bottom: 1.2rem;
+    }
+    .featured-content a.button {
+      display: inline-block;
+      background: var(--button-bg);
+      color: var(--button-color);
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: background 0.18s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .featured-content a.button:hover {
+      background: #e11d48;
+    }
+    /* Articles Grid */
+    .articles-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .article-card {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px 0 rgba(21, 51, 97, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .article-card:hover,
+    .article-card:focus-within {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 8px 24px 0 rgba(33, 33, 33, 0.08);
+    }
+    .article-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .article-card .card-content {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .article-card h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .article-card p {
+      margin-bottom: 1rem;
+      flex: 1;
+      color: #374151;
+    }
+    .article-card a {
+      color: var(--button-bg);
+      font-weight: 600;
+      text-underline-offset: 0.18em;
+      align-self: flex-start;
+      transition: color 0.18s;
+    }
+    .article-card a:hover {
+      color: var(--accent);
+    }
+    /* Sidebar */
+    aside {
+      background: #e0f2fe;
+      padding: 1.5rem 1rem;
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px 0 rgba(33, 33, 33, 0.04);
+    }
+    .trending-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+    }
+    .trending-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .trending-list li {
+      margin-bottom: 1rem;
+    }
+    .trending-list a {
+      color: var(--primary);
+      font-weight: 500;
+      transition: color 0.18s;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--secondary);
+    }
+    .trending-list a:hover {
+      color: var(--secondary);
+    }
+    .newsletter {
+      margin-top: 2rem;
+    }
+    .newsletter h4 {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    .newsletter form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .newsletter input[type="email"] {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid #a3a3a3;
+      border-radius: 4px;
+    }
+    .newsletter button {
+      background: var(--button-bg);
+      color: var(--button-color);
+      border: none;
+      border-radius: 4px;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.18s;
+    }
+    .newsletter button:hover {
+      background: #e11d48;
+    }
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      border-radius: 1.2rem 1.2rem 0 0;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+    /* Responsive Styles */
+    @media (max-width: 1100px) {
+      .articles-list {
+        grid-template-columns: 1fr;
+      }
+      main {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .featured {
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 710px) {
+      nav {
+        flex-direction: column;
+        padding: 1rem 1rem;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      /* Hamburger menu */
+      .nav-links {
+        display: none;
+        background: var(--header-bg);
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        box-shadow: 0 8px 24px 0 rgba(33, 33, 33, 0.19);
+        padding-bottom: 1rem;
+        z-index: 10;
+      }
+      #nav-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+      .nav-toggle-label {
+        display: block;
+      }
+    }
+    @media (max-width: 500px) {
+      header {
+        padding: 0.6rem 0;
+      }
+      .featured-content {
+        padding: 1rem;
+      }
+      aside {
+        padding: 1rem 0.5rem;
+      }
+      footer {
+        padding: 1rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">Insight Daily</span>
+      <input type="checkbox" id="nav-toggle" hidden />
+      <label for="nav-toggle" class="nav-toggle-label" tabindex="0">&#9776;</label>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="sections.html">Sections</a>
+        <a href="opinion.html">Opinion</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="featured">
+      <div class="featured-image"></div>
+      <div class="featured-content">
+        <h2>AI Revolutionizes Daily Life: What’s Next for 2025?</h2>
+        <p>
+          The rapid progress of artificial intelligence is changing how we work,
+          learn, and interact. Here’s how experts predict tomorrow’s innovations
+          might reshape our world.
+        </p>
+        <a class="button" href="article.html">Read More</a>
+      </div>
+    </section>
+    <section class="articles-list">
+      <div class="article-card">
+        <img
+          src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=400&q=80"
+          alt="City skyline"
+        />
+        <div class="card-content">
+          <h3><a href="article.html">Urban Greenery: The Future of City Parks</a></h3>
+          <p>
+            Cities are getting greener as more urban spaces are being transformed
+            into lush, eco-friendly havens.
+          </p>
+          <a href="article.html">Read</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <img
+          src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80"
+          alt="Fast food"
+        />
+        <div class="card-content">
+          <h3><a href="article.html">Nutrition Myths: What Science Says Now</a></h3>
+          <p>
+            We decode the most persistent food fables and uncover the facts that
+            experts agree on today.
+          </p>
+          <a href="article.html">Read</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <img
+          src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80"
+          alt="Travel story"
+        />
+        <div class="card-content">
+          <h3><a href="article.html">Remote Work: Stories from Around the Globe</a></h3>
+          <p>
+            How are people balancing adventure and productivity? Real tales from
+            remote workers worldwide.
+          </p>
+          <a href="article.html">Read</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <img
+          src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=400&q=80"
+          alt="Sustainability"
+        />
+        <div class="card-content">
+          <h3><a href="article.html">Sustainable Living: Beyond the Basics</a></h3>
+          <p>
+            Recycle, reuse, repeat—but what does real sustainability look like in
+            2025?
+          </p>
+          <a href="article.html">Read</a>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <div class="trending-title">Trending Topics</div>
+      <ul class="trending-list">
+        <li><a href="#">World Election Results</a></li>
+        <li><a href="#">2025 Tech Innovations</a></li>
+        <li><a href="#">Climate Action Now</a></li>
+        <li><a href="#">Space Exploration</a></li>
+      </ul>
+      <div class="newsletter">
+        <h4>Subscribe for Updates</h4>
+        <form autocomplete="off">
+          <input type="email" placeholder="Your email" aria-label="Email" required />
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+  <footer>&copy; 2025 Insight Daily &mdash; All Rights Reserved</footer>
+</body>
+</html>

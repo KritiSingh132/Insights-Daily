@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Article - Insight Daily</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e293b;
+      --secondary: #f43f5e;
+      --background: #f8fafc;
+      --accent: #38bdf8;
+      --header-bg: #1e293b;
+      --header-color: #fff;
+      --card-bg: #fff;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--background);
+      color: var(--primary);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      color: var(--header-color);
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+    }
+    .logo {
+      font-size: 1.6rem;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--header-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background: var(--secondary);
+      color: #fff;
+    }
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      display: grid;
+      grid-template-columns: 2.5fr 1fr;
+      gap: 2rem;
+    }
+    article {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px 0 rgba(21, 51, 97, 0.04);
+      padding: 2rem;
+    }
+    article h1 {
+      margin-bottom: 1.2rem;
+      font-size: 2rem;
+    }
+    article .meta {
+      color: #64748b;
+      margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    article img {
+      width: 100%;
+      border-radius: 0.8rem;
+      margin-bottom: 1.2rem;
+      object-fit: cover;
+      max-height: 360px;
+    }
+    article h2 {
+      font-size: 1.4rem;
+      margin: 1.2rem 0 0.6rem 0;
+    }
+    article p {
+      margin-bottom: 1rem;
+    }
+    article blockquote {
+      background: #e0f2fe;
+      color: #334155;
+      padding: 0.8rem 1.2rem;
+      border-left: 5px solid var(--secondary);
+      margin: 1.4rem 0;
+      font-style: italic;
+      border-radius: 0.3rem;
+    }
+    .author-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0 1.5rem 0;
+      padding: 1rem;
+      background: #f1f5f9;
+      border-radius: 0.8rem;
+    }
+    .author-box img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+    .author-box .author-info {
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+    .author-box .author-info span {
+      display: block;
+      color: #64748b;
+      font-size: 0.97rem;
+    }
+    aside {
+      background: #e0f2fe;
+      padding: 1.2rem 1rem;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px 0 rgba(33, 33, 33, 0.04);
+    }
+    .aside-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+    .related-list {
+      list-style: none;
+      padding: 0;
+    }
+    .related-list li {
+      margin-bottom: 1rem;
+    }
+    .related-list a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+    .related-list a:hover {
+      color: var(--secondary);
+    }
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        margin-top: 2rem;
+      }
+    }
+    @media (max-width: 600px) {
+      nav {
+        padding: 1rem 1rem;
+      }
+      header {
+        font-size: 1.1rem;
+      }
+      article {
+        padding: 1rem;
+      }
+      .author-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">Insight Daily</span>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sections.html">Sections</a>
+        <a href="opinion.html">Opinion</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>AI Revolutionizes Daily Life: What’s Next for 2025?</h1>
+      <div class="meta">By Jane Doe &middot; August 15, 2025</div>
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="AI revolutionizes daily life" />
+      <div class="author-box">
+        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Jane Doe" />
+        <div class="author-info">
+          Jane Doe<br /><span>Senior Technology Writer</span>
+        </div>
+      </div>
+      <p>Artificial intelligence (AI) has moved far beyond the realms of science fiction. In 2025, it’s transforming how we work, communicate, and solve problems on a global scale.</p>
+      <blockquote>
+        “AI isn’t replacing humans, but augmenting every aspect of daily life, from healthcare to education.” &mdash; Dr. Laura Kim, InnovateAI
+      </blockquote>
+      <h2>The Next Frontiers</h2>
+      <p>Experts predict the next wave will focus on hyper-personalized experiences, greater automation of repetitive tasks, and enriching creative professions.</p>
+      <h2>What’s at Stake?</h2>
+      <p>With opportunity comes new concerns about privacy, fairness, and the potential for bias. As AI shapes every sector, policy and innovation must move in sync.</p>
+      <p>Tomorrow’s world could see AI-powered assistants, smarter cities, and improved access to vital services. What changes are you most excited about?</p>
+    </article>
+    <aside>
+      <div class="aside-title">Related Stories</div>
+      <ul class="related-list">
+        <li><a href="#">The Ethics of Machine Learning</a></li>
+        <li><a href="#">Remote Work: Stories Around the Globe</a></li>
+        <li><a href="#">AI and the Future of Education</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer>&copy; 2025 Insight Daily &mdash; All Rights Reserved</footer>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Business News | Insight Daily</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Same CSS from previous sections example for consistent styling */
+    :root {
+      --primary: #1e293b;
+      --secondary: #f43f5e;
+      --background: #f8fafc;
+      --accent: #38bdf8;
+      --header-bg: #1e293b;
+      --header-color: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0;}
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--background);
+      color: var(--primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      color: var(--header-color);
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      position: relative;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--header-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+    .nav-links a.active,
+    .nav-links a:hover, .nav-links a:focus {
+      background: var(--secondary);
+      color: #fff;
+    }
+    #nav-toggle { display: none; }
+    .nav-toggle-label {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--header-color);
+      user-select: none;
+    }
+    main {
+      flex: 1 0 auto;
+      max-width: 700px;
+      margin: 2rem auto 0 auto;
+      padding: 2rem 1.5rem;
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 14px rgba(33,51,97,0.1);
+    }
+    h1 {
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .sample-article {
+      margin-bottom: 1.7rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid #eee;
+    }
+    .sample-article h2 {
+      font-size: 1.25rem;
+      color: var(--secondary);
+      margin-bottom: .3rem;
+    }
+    .sample-article p { color: #23272e;}
+    footer {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      border-radius: 1.2rem 1.2rem 0 0;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+    @media (max-width: 800px) {
+      nav { flex-direction: row; padding: 1rem 1rem; }
+      .nav-toggle-label { display: block;}
+      .nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 56px;
+        right: 2rem;
+        left: 2rem;
+        background: var(--header-bg);
+        display: none;
+        gap: 1rem;
+        padding: 1rem 0 1rem 0;
+        border-radius: 0 0 1rem 1rem;
+        z-index: 100;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.11);
+      }
+      #nav-toggle:checked~.nav-links {
+        display: flex;
+      }
+    }
+    @media (max-width: 600px) {
+      main {padding: 1rem .4rem;}
+      nav {padding: 1rem 0.2rem;}
+      .nav-links {left:0; right:0;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">Insight Daily</span>
+      <input type="checkbox" id="nav-toggle" hidden>
+      <label for="nav-toggle" class="nav-toggle-label" tabindex="0">&#9776;</label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sections.html" class="active">Sections</a>
+        <a href="opinion.html">Opinion</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1>Business News</h1>
+    <div class="sample-article">
+      <h2>Stock Markets See Record Highs Amid Economic Recovery</h2>
+      <p>Global stock markets rallied as investor confidence returns with economic growth stabilizing across major economies.</p>
+    </div>
+    <div class="sample-article">
+      <h2>Tech Giants Report Strong Quarterly Earnings</h2>
+      <p>Leading technology companies have reported profits exceeding expectations, driven by cloud services and consumer electronics.</p>
+    </div>
+    <div class="sample-article">
+      <h2>Small Businesses Innovate to Survive Post-Pandemic</h2>
+      <p>Entrepreneurs are embracing digital transformation and new business models to adapt to changing market demands.</p>
+    </div>
+  </main>
+  <footer>
+    &copy; 2025 Insight Daily — All Rights Reserved
+  </footer>
+</body>
+</html>
